@@ -1,0 +1,30 @@
+name: Validate Packer
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packer
+    env:
+      ARM_SUBSCRIPTION_ID: "00000000-0000-0000-0000-000000000000"
+      TF_VAR_student_id: "g14k01n123456"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: hashicorp/setup-packer@v3
+        with:
+          version: "1.10.0"
+
+      - run: packer fmt -check -recursive .
+      - run: packer init .
+      - run: packer validate .
+      - run: bash -n build-image.sh scripts/*.sh
