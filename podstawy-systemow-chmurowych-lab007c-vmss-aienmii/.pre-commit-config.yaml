@@ -1,0 +1,63 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pre-commit-autoupdate
+        name: pre-commit autoupdate
+        entry: >-
+          env -u GIT_INDEX_FILE -u GIT_DIR -u GIT_WORK_TREE -u GIT_PREFIX
+          bash -c '(( $(git rev-list --count HEAD) % 10 )) || pre-commit autoupdate'
+        language: system
+        pass_filenames: false
+        always_run: true
+
+  # Podstawowe narzędzia
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: check-json
+      - id: check-toml
+
+  # Black - formatowanie kodu Python
+  - repo: https://github.com/psf/black
+    rev: 25.9.0
+    hooks:
+      - id: black
+        language_version: python3
+        args: [--line-length=88]
+
+  # isort - sortowanie importów
+  - repo: https://github.com/pycqa/isort
+    rev: 7.0.0
+    hooks:
+      - id: isort
+        args: [--profile=black]
+
+  # flake8 - linting kodu Python
+  - repo: https://github.com/pycqa/flake8
+    rev: 7.3.0
+    hooks:
+      - id: flake8
+        args:
+        - --max-line-length=120
+        - --extend-ignore=E203,W503
+
+  # mypy - sprawdzanie typów
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.18.2
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-requests]
+        args: [--ignore-missing-imports, --explicit-package-bases]
+        exclude: ^src/queue_processor/main\.py$
+
+  - repo: https://github.com/tofuutils/pre-commit-opentofu
+    rev: v2.2.2
+    hooks:
+      - id: tofu_validate
+      - id: tofu_fmt
+      - id: tofu_docs

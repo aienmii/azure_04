@@ -1,0 +1,45 @@
+# IDE
+.vscode/
+.idea/
+.cursor/
+
+# macOS
+.DS_Store
+
+# Editor swap files
+*~
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+
+# OpenTofu / Terraform
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json
+terraform.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Spakowany kod Function Apps (generowany przez deploy_func.tf/deploy.tf)
+*.zip
+
+# Lokalna konfiguracja (sekrety w zmiennych środowiskowych - patrz .env.example)
+.env
+
+# SOPS - nigdy nie commituj odszyfrowanej zawartości (sops --decrypt ... > *.dec.yaml)
+*.dec.yaml
