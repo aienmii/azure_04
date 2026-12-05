@@ -6,6 +6,10 @@
       <excludeFolder url="file://$MODULE_DIR$/lab002-common-resources-start/.terraform" />
       <excludeFolder url="file://$MODULE_DIR$/lab004-event-driven/.terraform" />
       <excludeFolder url="file://$MODULE_DIR$/lab_azure_03/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/podstawy-systemow-chmurowych-lab007a-vm-cloud-init-aienmii-main/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/podstawy-systemow-chmurowych-lab007c-vmss-aienmii/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/lab08/podstawy-systemow-chmurowych-lab008-containers-aienmii-main/iac/.terraform" />
+      <excludeFolder url="file://$MODULE_DIR$/lab5c/podstawy-systemow-chmurowych-lab005c-ai-alert-classifier-aienmii/.terraform" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

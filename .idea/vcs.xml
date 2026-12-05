@@ -4,6 +4,11 @@
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/lab002-common-resources-start" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/lab004-event-driven" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lab006b-vm" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lab08" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lab5c/lab006b-vm" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lab5c/podstawy-systemow-chmurowych-lab005c-ai-alert-classifier-aienmii" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/lab5c/podstawy-systemow-chmurowych-lab005c-ai-alert-classifier-aienmii/podstawy-systemow-chmurowych-lab005c-ai-alert-classifier-aienmii" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/lab_azure_03" vcs="Git" />
   </component>
 </project>

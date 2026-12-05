@@ -1,0 +1,12 @@
+schema: "classroom50/repo-config/v1"
+classroom: "podstawy-systemow-chmurowych"
+assignment: "lab007a-vm-cloud-init"
+owner:
+  username: "aienmii"
+  id: 140706899
+  accepted_at: "2026-11-24T13:43:55Z"
+source:
+  owner: "pk-cloud-basics-2026-27"
+  owner_id: 339795475
+  repo: "lab007a-vm-cloud-init"
+  branch: "main"

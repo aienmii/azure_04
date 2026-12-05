@@ -1,0 +1,43 @@
+#cloud-config
+package_update: true
+package_upgrade: true
+
+packages:
+  - curl
+  - wget
+  - git
+  - vim
+  - htop
+  - net-tools
+  - jq
+  - nginx
+  - docker.io
+  - ca-certificates
+  - python3
+  - python3-pip
+
+runcmd:
+  - [bash, -lc, "curl -fsSL https://aka.ms/InstallAzureCLIDeb | bash"]
+  - [usermod, -aG, docker, azureuser]
+  - |
+      set -eu
+      device=/dev/disk/azure/scsi1/lun0
+      if [ -b "$device" ]; then
+        if ! blkid "$device" >/dev/null 2>&1; then
+          mkfs.ext4 -F "$device"
+        fi
+        disk_uuid=$(blkid -s UUID -o value "$device")
+        mkdir -p /data
+        grep -q "UUID=$disk_uuid " /etc/fstab || \
+          echo "UUID=$disk_uuid /data ext4 defaults,nofail 0 2" >> /etc/fstab
+        mountpoint -q /data || mount /data
+      fi
+  - |
+      set -eu
+      metadata_url="http://169.254.169.254/metadata/instance/network/interface/0/ipv4/ipAddress/0"
+      public_ip=$(curl -fsS -H Metadata:true "$metadata_url/publicIpAddress?api-version=2021-02-01&format=text")
+      private_ip=$(curl -fsS -H Metadata:true "$metadata_url/privateIpAddress?api-version=2021-02-01&format=text")
+      sed -i "s|<h1>Welcome to nginx!</h1>|<h1>Welcome to nginx!</h1><p>VM Public IP: ${public_ip}<br>VM private IP: ${private_ip}</p>|" \
+        /var/www/html/index.nginx-debian.html
+  - |
+      echo "VM initialization completed at $(date -Is)" >> /var/log/cloud-init-custom.log
